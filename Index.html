@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seva Academy | Strategy & Experience Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0A192F;
+            --gold: #F4A261;
+            --pearl: #F9FAFB;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--pearl);
+            color: var(--navy);
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 350px; }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link.active {
+            border-bottom: 2px solid var(--gold);
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Chosen Palette: Heritage & Growth (Navy #0A192F, Gold #F4A261, Pearl #F9FAFB) -->
+
+<!-- Application Structure Plan: 
+    The SPA is designed as a "Strategy Dashboard." 
+    Instead of a linear scroll, it uses a Tabbed Interface and an Executive Summary Dashboard 
+    to help stakeholders quickly understand the 2026 vision. 
+    It focuses on three main pillars: Brand Identity, Academic Excellence (Data-driven), and Conversion Tactics. 
+    Interactive charts visualize parent sentiment and program balance, making the strategy digestible and persuasive. 
+-->
+
+<!-- Visualization & Content Choices: 
+    1. Rating Visualization -> Goal: Build Instant Trust -> Donut Chart (Chart.js) -> Showing 4.6/5 rating breakdown.
+    2. Academic Focus -> Goal: Explain Curriculum Balance -> Radar Chart (Chart.js) -> Visualizing Academics vs Character vs Safety.
+    3. Growth Metrics -> Goal: Demonstrate Impact -> Bar Chart (Chart.js) -> Simulated student confidence score improvement.
+    Confirming NO SVG/Mermaid used.
+-->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<nav class="sticky top-0 z-50 bg-[#0A192F] text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-[#F4A261] rounded-full flex items-center justify-center font-bold text-[#0A192F]">S</div>
+                <span class="text-xl font-bold tracking-tight">SEVA ACADEMY <span class="text-[#F4A261]">2026</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <button onclick="switchTab('dashboard')" class="nav-link px-3 py-2 text-sm font-medium transition-colors hover:text-[#F4A261]">Strategy Dashboard</button>
+                <button onclick="switchTab('academics')" class="nav-link px-3 py-2 text-sm font-medium transition-colors hover:text-[#F4A261]">Academics</button>
+                <button onclick="switchTab('conversion')" class="nav-link px-3 py-2 text-sm font-medium transition-colors hover:text-[#F4A261]">Conversion Roadmap</button>
+            </div>
+            <a href="tel:5550123" class="bg-[#F4A261] text-[#0A192F] px-6 py-2 rounded-full text-sm font-bold hover:scale-105 transition-transform">Book a Tour</a>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <!-- DASHBOARD TAB -->
+    <section id="tab-dashboard" class="tab-content fade-in">
+        <div class="mb-12">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 text-[#0A192F]">Where Potential Meets Purpose</h1>
+            <p class="text-xl text-gray-600 max-w-3xl">This executive dashboard synthesizes our 2026 strategy into actionable insights. We focus on premium positioning and data-backed trust to drive high-quality admissions.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xl font-bold mb-2">Trust Performance</h3>
+                    <p class="text-sm text-gray-500 mb-6">Based on 55 verified parent reviews, reflecting a 4.6/5 overall satisfaction.</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="ratingChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-xl font-bold mb-2">Academic Pillars</h3>
+                <p class="text-sm text-gray-500 mb-6">Visualizing the balance between curriculum, character building, and safety protocols.</p>
+                <div class="chart-container">
+                    <canvas id="pillarChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-xl font-bold mb-2">Student Growth Impact</h3>
+                <p class="text-sm text-gray-500 mb-6">Projected improvement in student confidence and social-emotional skills over one year.</p>
+                <div class="chart-container">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-[#0A192F] text-white p-10 rounded-3xl mb-16 relative overflow-hidden">
+            <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 text-[#F4A261]">Premium Brand Positioning</h2>
+                    <p class="text-lg leading-relaxed mb-8">Seva Academy isn't just a school; it's a sanctuary for growth. Our tone is nurturing yet authoritative, catering to ambitious parents who value a modern education grounded in timeless values.</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="border border-white/20 p-4 rounded-xl bg-white/5">
+                            <p class="text-[#F4A261] font-bold text-2xl">4.6/5</p>
+                            <p class="text-xs uppercase tracking-wider opacity-70">Google Rating</p>
+                        </div>
+                        <div class="border border-white/20 p-4 rounded-xl bg-white/5">
+                            <p class="text-[#F4A261] font-bold text-2xl">50+</p>
+                            <p class="text-xs uppercase tracking-wider opacity-70">Happy Families</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white/10 p-6 rounded-xl hover:bg-white/20 transition-colors cursor-default">
+                        <h4 class="font-bold text-[#F4A261] mb-1">Nurturing Excellence</h4>
+                        <p class="text-sm opacity-80">Highly qualified faculty who treat teaching as a divine calling.</p>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-xl hover:bg-white/20 transition-colors cursor-default">
+                        <h4 class="font-bold text-[#F4A261] mb-1">Uncompromising Safety</h4>
+                        <p class="text-sm opacity-80">24/7 CCTV and restricted campus access for absolute peace of mind.</p>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-xl hover:bg-white/20 transition-colors cursor-default">
+                        <h4 class="font-bold text-[#F4A261] mb-1">The "Seva" Philosophy</h4>
+                        <p class="text-sm opacity-80">Building empathy and integrity alongside academic rigor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACADEMICS TAB -->
+    <section id="tab-academics" class="tab-content hidden fade-in">
+        <div class="mb-12 text-center">
+            <h2 class="text-4xl font-bold mb-4">Foundation for Lifelong Success</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Explore our academic journey, designed to evolve with your child's needs from early childhood through primary mastery.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-16">
+            <div class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-[#F4A261]">
+                <div class="text-4xl mb-4">🌱</div>
+                <h3 class="text-xl font-bold mb-3 text-[#0A192F]">Pre-Primary / Kindergarten</h3>
+                <p class="text-gray-600 mb-6 text-sm">Play-based learning focusing on cognitive growth, social skills, and the joy of discovery.</p>
+                <ul class="space-y-2 text-sm font-semibold">
+                    <li class="flex items-center text-green-700">&#10003; Sensory Exploration</li>
+                    <li class="flex items-center text-green-700">&#10003; Social-Emotional Dev.</li>
+                    <li class="flex items-center text-green-700">&#10003; Early Literacy</li>
+                </ul>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-[#0A192F]">
+                <div class="text-4xl mb-4">📖</div>
+                <h3 class="text-xl font-bold mb-3 text-[#0A192F]">Primary Education</h3>
+                <p class="text-gray-600 mb-6 text-sm">Robust curriculum integrating critical thinking with foundational mastery in core subjects.</p>
+                <ul class="space-y-2 text-sm font-semibold">
+                    <li class="flex items-center text-blue-700">&#10003; STEM Integration</li>
+                    <li class="flex items-center text-blue-700">&#10003; Creative Writing</li>
+                    <li class="flex items-center text-blue-700">&#10003; Critical Analysis</li>
+                </ul>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-[#F4A261]">
+                <div class="text-4xl mb-4">🎨</div>
+                <h3 class="text-xl font-bold mb-3 text-[#0A192F]">Holistic Excellence</h3>
+                <p class="text-gray-600 mb-6 text-sm">Developing well-rounded leaders through physical fitness, arts, and emotional intelligence.</p>
+                <ul class="space-y-2 text-sm font-semibold">
+                    <li class="flex items-center text-orange-700">&#10003; Competitive Sports</li>
+                    <li class="flex items-center text-orange-700">&#10003; Visual & Performing Arts</li>
+                    <li class="flex items-center text-orange-700">&#10003; Value Workshops</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bg-gray-100 p-8 rounded-3xl">
+            <h3 class="text-2xl font-bold mb-8 text-center">Frequently Asked Questions</h3>
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="bg-white p-6 rounded-xl shadow-sm cursor-pointer hover:bg-gray-50 transition-colors" onclick="toggleFaq(1)">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold">What is the student-to-teacher ratio?</span>
+                        <span id="faq-icon-1" class="text-[#F4A261] font-bold">+</span>
+                    </div>
+                    <div id="faq-ans-1" class="hidden mt-4 text-sm text-gray-600 leading-relaxed">
+                        We maintain an optimal ratio ensuring personalized attention for every child. Typically, this is 20:1 to foster deep mentorship.
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm cursor-pointer hover:bg-gray-50 transition-colors" onclick="toggleFaq(2)">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold">How do you ensure campus safety?</span>
+                        <span id="faq-icon-2" class="text-[#F4A261] font-bold">+</span>
+                    </div>
+                    <div id="faq-ans-2" class="hidden mt-4 text-sm text-gray-600 leading-relaxed">
+                        Safety is our top priority. We utilize 24/7 CCTV surveillance, GPS-tracked school buses, and strict visitor verification protocols.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONVERSION TAB -->
+    <section id="tab-conversion" class="tab-content hidden fade-in">
+        <div class="mb-12">
+            <h2 class="text-4xl font-bold mb-4">Conversion & Growth Engine</h2>
+            <p class="text-gray-600">The 2026 digital strategy prioritizes local trust and frictionless lead generation.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12">
+            <div class="space-y-6">
+                <div class="bg-[#F4A261]/10 p-8 rounded-2xl border-l-8 border-[#F4A261]">
+                    <h4 class="font-bold text-[#0A192F] text-xl mb-4">CRO Psychology Elements</h4>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex gap-4">
+                            <span class="bg-[#0A192F] text-white w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs">1</span>
+                            <div>
+                                <p class="font-bold">Sticky Mobile CTA Bar</p>
+                                <p class="text-sm">Instant access to 'Call' or 'WhatsApp' ensuring leads are captured on impulse.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="bg-[#0A192F] text-white w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs">2</span>
+                            <div>
+                                <p class="font-bold">Social Proof Sliders</p>
+                                <p class="text-sm">Real parent testimonials (4.6/5 stars) dynamically displayed near inquiry forms.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="bg-[#0A192F] text-white w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs">3</span>
+                            <div>
+                                <p class="font-bold">Lead Capture with Urgency</p>
+                                <p class="text-sm">"Limited Seats" microcopy to encourage immediate admission inquiries.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                    <h4 class="font-bold mb-4">Local SEO Mastery</h4>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold">Best School Near Me</span>
+                        <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold">Primary Education [City]</span>
+                        <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold">Seva Academy Admissions</span>
+                        <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold">Top Rated School</span>
+                    </div>
+                    <p class="text-sm text-gray-600">Our strategy leverages `EducationalOrganization` schema and geo-targeted keywords to dominate the local 'Map Pack'.</p>
+                </div>
+            </div>
+
+            <div class="bg-[#0A192F] p-8 rounded-3xl text-white shadow-xl flex flex-col justify-center items-center text-center">
+                <div class="w-20 h-20 bg-[#F4A261] rounded-full flex items-center justify-center mb-6">
+                    <span class="text-4xl text-[#0A192F]">💬</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Start Your Inquiry Now</h3>
+                <p class="mb-8 opacity-80">Join 50+ families who chose excellence. Get instant answers regarding fees and curriculum.</p>
+                <div class="w-full space-y-4">
+                    <a href="https://wa.me/5550123" class="block w-full py-4 bg-green-500 rounded-xl font-bold hover:bg-green-600 transition-colors">Chat on WhatsApp</a>
+                    <a href="tel:5550123" class="block w-full py-4 border border-[#F4A261] text-[#F4A261] rounded-xl font-bold hover:bg-[#F4A261]/10 transition-colors">Call Admissions Center</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="bg-gray-100 border-t border-gray-200 py-16 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center space-x-2 mb-6">
+                    <div class="w-8 h-8 bg-[#F4A261] rounded-full flex items-center justify-center font-bold text-[#0A192F]">S</div>
+                    <span class="text-lg font-bold tracking-tight">SEVA ACADEMY</span>
+                </div>
+                <p class="text-gray-600 mb-6 max-w-sm">Nurturing minds, building character, and shaping futures. A premium institution dedicated to holistic child development and academic excellence.</p>
+                <p class="text-sm font-bold text-[#0A192F]">Proudly educating the bright minds of our community | Rated 4.6/5</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase text-xs tracking-widest text-gray-400">Quick Links</h4>
+                <ul class="space-y-4 text-sm font-semibold">
+                    <li><a href="#" class="hover:text-[#F4A261]">Admissions</a></li>
+                    <li><a href="#" class="hover:text-[#F4A261]">Academics</a></li>
+                    <li><a href="#" class="hover:text-[#F4A261]">Campus Life</a></li>
+                    <li><a href="#" class="hover:text-[#F4A261]">Parent Portal</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase text-xs tracking-widest text-gray-400">Contact Us</h4>
+                <address class="not-italic text-sm space-y-4 text-gray-600">
+                    <p>📧 info@sevaacademy.edu</p>
+                    <p>📞 +91 99999 00000</p>
+                    <p>📍 Sector 4, Excellence Road, City Center</p>
+                </address>
+            </div>
+        </div>
+        <div class="mt-16 pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
+            <p>&copy; 2026 Seva Academy. All Rights Reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Anti-Bullying Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function switchTab(tabName) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+        document.getElementById('tab-' + tabName).classList.remove('hidden');
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+            if (link.innerText.toLowerCase().includes(tabName)) link.classList.add('active');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleFaq(id) {
+        const ans = document.getElementById('faq-ans-' + id);
+        const icon = document.getElementById('faq-icon-' + id);
+        ans.classList.toggle('hidden');
+        icon.innerText = ans.classList.contains('hidden') ? '+' : '-';
+    }
+
+    // Chart.js Implementations
+    window.onload = function() {
+        const ctxRating = document.getElementById('ratingChart').getContext('2d');
+        new Chart(ctxRating, {
+            type: 'doughnut',
+            data: {
+                labels: ['5 Stars', '4 Stars', '3 Stars or Below'],
+                datasets: [{
+                    data: [42, 10, 3],
+                    backgroundColor: ['#F4A261', '#0A192F', '#E5E7EB'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+                },
+                cutout: '70%'
+            }
+        });
+
+        const ctxPillar = document.getElementById('pillarChart').getContext('2d');
+        new Chart(ctxPillar, {
+            type: 'radar',
+            data: {
+                labels: ['Academics', 'Character', 'Safety', 'Creativity', 'Sports'],
+                datasets: [{
+                    label: 'Focus Area',
+                    data: [95, 90, 100, 85, 80],
+                    backgroundColor: 'rgba(244, 162, 97, 0.2)',
+                    borderColor: '#F4A261',
+                    pointBackgroundColor: '#0A192F'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    r: { beginAtZero: true, max: 100, ticks: { display: false } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        const ctxGrowth = document.getElementById('growthChart').getContext('2d');
+        new Chart(ctxGrowth, {
+            type: 'bar',
+            data: {
+                labels: ['Confidence', 'Curiosity', 'Integrity', 'Results'],
+                datasets: [{
+                    label: 'Entry Score',
+                    data: [45, 50, 40, 55],
+                    backgroundColor: '#E5E7EB'
+                }, {
+                    label: 'Exit (1 Year)',
+                    data: [85, 92, 90, 88],
+                    backgroundColor: '#F4A261'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                },
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 10 } }
+                }
+            }
+        });
+        
+        // Default Active Tab
+        switchTab('dashboard');
+    }
+</script>
+
+</body>
+</html>
